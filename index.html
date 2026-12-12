@@ -49,13 +49,11 @@ a{color:inherit}
 .cover-kicker{font-family:var(--display);font-style:italic;font-size:20px;color:var(--gold-light)}
 .cover-names{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(56px,17vw,88px);line-height:1;margin:14px 0 10px;letter-spacing:-.01em}
 .cover-date{font-size:16px;letter-spacing:.06em}
-.cover-guest{margin-top:34px;font-size:15px;color:#ead9c0}
-.cover-guest strong{display:block;font-family:var(--display);font-weight:500;font-size:26px;line-height:1.25;color:var(--cream);margin-top:4px;overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 30px;border-radius:999px;border:1.5px solid var(--gold-light);background:var(--cream);color:var(--velvet);font:500 16px/1 var(--body);letter-spacing:.03em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:var(--gold-light)}
 .btn.ghost{background:transparent;color:var(--cream)}
 .btn.ghost:hover{background:rgba(246,238,223,.14)}
-.cover .btn{margin-top:26px}
+.cover .btn{margin-top:38px}
 
 /* ---------- Kolom undangan ---------- */
 .inv{max-width:480px;margin:0 auto;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.5)}
@@ -152,7 +150,6 @@ body.live .hero-text>*:nth-child(4){animation-delay:1.5s}
     <p class="cover-kicker">Walimatul Urs</p>
     <h1 class="cover-names">Anjar &amp; Kiki</h1>
     <p class="cover-date">24 Desember 2026</p>
-    <p class="cover-guest">Kepada Yth.<strong id="guest">Bapak/Ibu/Saudara/i</strong></p>
     <button class="btn" id="openBtn" type="button">Buka undangan</button>
   </div>
 </div>
@@ -255,14 +252,6 @@ var WAKTU = "";
   var cover = document.getElementById('cover');
   var btn = document.getElementById('openBtn');
   root.classList.add('locked');
-
-  /* Nama tamu dari tautan: ...#Budi-Santoso  ->  "Budi Santoso" */
-  try{
-    var h = decodeURIComponent(location.hash.replace(/^#/,'')).replace(/[-_+]+/g,' ').trim();
-    if(h && !/^(comment|settings|sidebar|customize|upgrade|downloads)/i.test(h) && !/^(salam|acara)$/i.test(h) && h.length < 60){
-      document.getElementById('guest').textContent = h;
-    }
-  }catch(e){}
 
   if(WAKTU){ var w = document.getElementById('waktu'); w.textContent = WAKTU; w.hidden = false; }
 
